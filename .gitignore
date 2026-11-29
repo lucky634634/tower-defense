@@ -1,0 +1,26 @@
+# Godot 4+ specific ignores
+.godot/
+.godothub/
+project/bin/*
+!project/bin/.gdignore
+src/gen/*
+.sconsign*.dblite
+
+# Binaries
+*.o
+*.os
+*.so
+*.obj
+*.bc
+*.pyc
+*.dblite
+*.pdb
+*.lib
+bin
+*.config
+*.creator
+*.creator.user
+*.files
+*.includes
+*.idb
+*.exp

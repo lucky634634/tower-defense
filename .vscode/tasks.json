@@ -1,0 +1,106 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "godot-cpp-dir",
+            "type": "shell",
+            "command": "cd godot-cpp",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            }
+        },
+        {
+            "label": "build-godot-cpp [dev build]",
+            "group": "build",
+            "type": "shell",
+            "command": "scons -j8 target=template_debug debug_symbols=yes custom_api_file=${workspaceFolder}/extension_api.json",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "godot-cpp-dir"
+            ],
+            "presentation": {
+                "echo": true,
+                "revealProblems": "onProblem",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "build-godot-cpp",
+            "group": "build",
+            "type": "shell",
+            "command": "scons -j8 target=template_release custom_api_file=${workspaceFolder}/extension_api.json",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "godot-cpp-dir"
+            ],
+            "presentation": {
+                "echo": true,
+                "revealProblems": "onProblem",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "top-level-dir",
+            "type": "shell",
+            "command": "cd ..",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "godot-cpp-dir",
+                "build-godot-cpp"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            }
+        },
+        {
+            "label": "build-extension",
+            "group": "build",
+            "type": "shell",
+            "command": "scons -j8 target=template_release custom_api_file=${workspaceFolder}/extension_api.json",
+            "presentation": {
+                "echo": true,
+                "revealProblems": "onProblem",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "build-extension [dev build]",
+            "group": "build",
+            "type": "shell",
+            "command": "scons -j8 target=template_debug debug_symbols=yes custom_api_file=${workspaceFolder}/extension_api.json",
+            "presentation": {
+                "echo": true,
+                "revealProblems": "onProblem",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": "$msCompile"
+        }
+    ]
+}
